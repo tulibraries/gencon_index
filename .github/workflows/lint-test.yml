@@ -2,8 +2,8 @@ name: Lint and Test
 
 on:
   push:
-    branches-ignore:
-      - main
+    branches:
+      - "**"
   workflow_dispatch: {}
 
 jobs:
@@ -47,3 +47,10 @@ jobs:
 
       - name: Run RSpec
         run: bundle exec rspec
+
+      - name: Upload coverage to Coveralls
+        uses: coverallsapp/github-action@v2
+        continue-on-error: true
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path-to-lcov: ./coverage/lcov/app.lcov
